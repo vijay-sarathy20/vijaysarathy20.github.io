@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vijay Sarathy K S — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0B1F3A;
+    --navy-mid: #122B50;
+    --blue: #1A56A0;
+    --blue-light: #2E7DD6;
+    --gold: #C9A84C;
+    --gold-light: #E8C46A;
+    --off-white: #F5F3EE;
+    --white: #FFFFFF;
+    --gray-100: #F0EEE9;
+    --gray-300: #C8C5BC;
+    --gray-500: #888580;
+    --gray-700: #4A4845;
+    --text: #1A1816;
+    --radius: 4px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--off-white);
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: var(--navy);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%;
+    height: 64px;
+    border-bottom: 1px solid rgba(201,168,76,0.25);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+    font-size: 20px;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    background: var(--navy);
+    display: flex; align-items: center;
+    padding: 120px 5% 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-grid-bg {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.05) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-corner {
+    position: absolute; top: 80px; right: 5%;
+    width: 380px; height: 380px;
+    border: 1px solid rgba(201,168,76,0.12);
+    border-radius: 50%;
+  }
+  .hero-corner::before {
+    content: '';
+    position: absolute; inset: 24px;
+    border: 1px solid rgba(201,168,76,0.08);
+    border-radius: 50%;
+  }
+  .hero-content { position: relative; z-index: 2; max-width: 700px; }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    color: var(--gold); font-size: 12px; font-weight: 500;
+    letter-spacing: 2px; text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block; width: 32px; height: 1px; background: var(--gold);
+  }
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 6vw, 72px);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+  h1 span { color: var(--gold); }
+  .hero-sub {
+    color: rgba(255,255,255,0.6);
+    font-size: 17px; font-weight: 300;
+    margin-bottom: 40px;
+    line-height: 1.7;
+  }
+  .hero-cta {
+    display: flex; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--gold);
+    color: var(--navy);
+    padding: 13px 28px;
+    font-size: 13px; font-weight: 500;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: var(--radius);
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 1px solid rgba(255,255,255,0.25);
+    color: rgba(255,255,255,0.8);
+    padding: 13px 28px;
+    font-size: 13px; font-weight: 500;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: var(--radius);
+    transition: border-color 0.2s, color 0.2s, transform 0.15s;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-1px); }
+  .hero-stats {
+    display: flex; gap: 48px;
+    margin-top: 64px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px; font-weight: 700; color: var(--gold);
+    display: block;
+  }
+  .stat-label {
+    font-size: 12px; color: rgba(255,255,255,0.45);
+    letter-spacing: 1px; text-transform: uppercase;
+  }
+
+  /* ─── SECTIONS COMMON ─── */
+  section { padding: 96px 5%; }
+  .section-label {
+    display: inline-flex; align-items: center; gap: 10px;
+    color: var(--blue);
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 2.5px; text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .section-label::before {
+    content: ''; display: block; width: 24px; height: 1px; background: var(--gold);
+  }
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.2;
+    margin-bottom: 48px;
+  }
+
+  /* ─── ABOUT ─── */
+  #about { background: var(--white); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .about-avatar-wrap {
+    display: flex; flex-direction: column; align-items: center; gap: 20px;
+  }
+  .about-avatar {
+    width: 200px; height: 200px; border-radius: 50%;
+    background: var(--navy);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 56px; font-weight: 700; color: var(--gold);
+    border: 4px solid var(--gold);
+    flex-shrink: 0;
+  }
+  .about-links { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+  .about-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--gray-100); color: var(--navy);
+    padding: 8px 16px; border-radius: 100px;
+    font-size: 12px; font-weight: 500;
+    text-decoration: none;
+    border: 1px solid var(--gray-300);
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .about-link:hover { background: var(--navy); color: var(--gold); border-color: var(--navy); }
+  .about-text p { color: var(--gray-700); margin-bottom: 16px; font-size: 16px; }
+  .about-highlights {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 16px; margin-top: 32px;
+  }
+  .highlight-item {
+    padding: 16px 20px;
+    background: var(--gray-100);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 var(--radius) var(--radius) 0;
+  }
+  .highlight-item strong { display: block; font-size: 13px; color: var(--navy); font-weight: 500; }
+  .highlight-item span { font-size: 12px; color: var(--gray-500); }
+
+  /* ─── SKILLS ─── */
+  #skills { background: var(--off-white); }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+  .skill-card {
+    background: var(--white);
+    border: 1px solid var(--gray-300);
+    border-radius: var(--radius);
+    padding: 28px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .skill-card:hover { border-color: var(--gold); transform: translateY(-2px); }
+  .skill-card-icon {
+    width: 40px; height: 40px;
+    background: var(--navy);
+    display: flex; align-items: center; justify-content: center;
+    border-radius: var(--radius);
+    margin-bottom: 16px;
+    font-size: 18px; color: var(--gold);
+  }
+  .skill-card h3 {
+    font-size: 14px; font-weight: 500; color: var(--navy);
+    letter-spacing: 0.5px; margin-bottom: 14px;
+    text-transform: uppercase;
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    font-size: 12px; color: var(--blue);
+    background: #EEF4FC;
+    padding: 4px 10px; border-radius: 100px;
+    border: 1px solid #C0D6F0;
+    font-weight: 400;
+  }
+
+  /* ─── PROJECTS ─── */
+  #projects { background: var(--white); }
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 28px;
+  }
+  .project-card {
+    background: var(--off-white);
+    border: 1px solid var(--gray-300);
+    border-radius: var(--radius);
+    padding: 32px;
+    display: flex; flex-direction: column;
+    transition: box-shadow 0.25s, transform 0.2s, border-color 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .project-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .project-card:hover::before { transform: scaleX(1); }
+  .project-card:hover { border-color: var(--gray-300); transform: translateY(-3px); box-shadow: 0 12px 36px rgba(11,31,58,0.08); }
+  .project-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px; font-weight: 700;
+    color: var(--gray-100);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .project-domain {
+    font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gold); font-weight: 500;
+    margin-bottom: 8px;
+  }
+  .project-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px; font-weight: 700;
+    color: var(--navy); margin-bottom: 12px;
+    line-height: 1.3;
+  }
+  .project-card p {
+    font-size: 14px; color: var(--gray-500);
+    line-height: 1.65;
+    flex: 1;
+    margin-bottom: 20px;
+  }
+  .project-tech { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
+  .tech-badge {
+    font-size: 11px; font-weight: 500;
+    background: var(--navy);
+    color: rgba(255,255,255,0.8);
+    padding: 3px 10px; border-radius: 3px;
+    letter-spacing: 0.3px;
+  }
+  .project-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; font-weight: 500; letter-spacing: 0.8px;
+    text-transform: uppercase; color: var(--blue);
+    text-decoration: none;
+    transition: color 0.2s, gap 0.2s;
+  }
+  .project-link:hover { color: var(--gold); gap: 10px; }
+  .project-link::after { content: '→'; }
+
+  /* ─── EDUCATION ─── */
+  #education { background: var(--navy); }
+  #education .section-label { color: var(--gold-light); }
+  #education .section-label::before { background: var(--gold); }
+  #education h2 { color: var(--white); }
+  .edu-timeline { display: flex; flex-direction: column; gap: 0; max-width: 800px; }
+  .edu-item {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 0 40px;
+    position: relative;
+    padding-bottom: 48px;
+  }
+  .edu-item:last-child { padding-bottom: 0; }
+  .edu-year {
+    text-align: right;
+    padding-top: 4px;
+    font-family: 'Playfair Display', serif;
+    font-size: 14px; color: var(--gold);
+    font-weight: 400;
+    position: relative;
+  }
+  .edu-year::after {
+    content: '';
+    position: absolute; right: -21px; top: 10px;
+    width: 10px; height: 10px;
+    background: var(--gold);
+    border-radius: 50%;
+    border: 2px solid var(--navy);
+    box-shadow: 0 0 0 1px var(--gold);
+  }
+  .edu-content {
+    padding-left: 20px;
+    border-left: 1px solid rgba(201,168,76,0.25);
+    padding-bottom: 40px;
+  }
+  .edu-item:last-child .edu-content { border-left-color: transparent; }
+  .edu-degree {
+    font-size: 17px; font-weight: 500; color: var(--white);
+    margin-bottom: 4px;
+  }
+  .edu-school {
+    font-size: 13px; color: var(--gold); margin-bottom: 6px;
+  }
+  .edu-detail {
+    font-size: 13px; color: rgba(255,255,255,0.4);
+  }
+
+  /* ─── CONTACT BAR ─── */
+  #contact {
+    background: var(--gold);
+    padding: 64px 5%;
+    text-align: center;
+  }
+  #contact h2 {
+    color: var(--navy);
+    margin-bottom: 12px;
+    font-size: clamp(24px, 3vw, 36px);
+  }
+  #contact p { color: rgba(11,31,58,0.65); margin-bottom: 32px; font-size: 16px; }
+  .contact-links { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .contact-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--navy);
+    color: var(--gold);
+    padding: 13px 28px;
+    font-size: 13px; font-weight: 500;
+    letter-spacing: 0.8px; text-transform: uppercase;
+    text-decoration: none;
+    border-radius: var(--radius);
+    transition: background 0.2s;
+  }
+  .contact-btn:hover { background: var(--navy-mid); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--navy);
+    text-align: center;
+    padding: 24px 5%;
+    font-size: 12px;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 0.5px;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero-content > * {
+    animation: fadeUp 0.7s ease both;
+  }
+  .hero-eyebrow { animation-delay: 0.1s; }
+  h1 { animation-delay: 0.2s; }
+  .hero-sub { animation-delay: 0.3s; }
+  .hero-cta { animation-delay: 0.4s; }
+  .hero-stats { animation-delay: 0.5s; }
+
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .edu-item { grid-template-columns: 1fr; }
+    .edu-year::after { display: none; }
+    .edu-content { border-left: none; padding-left: 0; }
+    .hero-stats { gap: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">VS</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-corner"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Data Analyst &amp; ML Engineer</div>
+    <h1>Vijay<br><span>Sarathy</span> K S</h1>
+    <p class="hero-sub">
+      Building end-to-end data pipelines, machine learning models,<br>
+      and AI-powered applications that drive real business decisions.
+    </p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn-primary">View Projects</a>
+      <a href="#contact" class="btn-outline">Get in Touch</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <span class="stat-num">6</span>
+        <span class="stat-label">Projects</span>
+      </div>
+      <div>
+        <span class="stat-num">2+</span>
+        <span class="stat-label">Years Coding</span>
+      </div>
+      <div>
+        <span class="stat-num">7.5</span>
+        <span class="stat-label">CGPA</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">Who I Am</div>
+  <h2>About Me</h2>
+  <div class="about-grid">
+    <div class="about-avatar-wrap">
+      <img src="Photo.jpeg" class="about-avatar" style="object-fit: cover;">
+      <div class="about-links">
+        <a href="https://github.com/vijay-sarathy20" class="about-link" target="_blank">⌥ GitHub</a>
+        <a href="https://www.linkedin.com/in/vijaysarathy20" class="about-link" target="_blank">in LinkedIn</a>
+        <a href="mailto:vjsarathy20@gmail.com" class="about-link">@ vjsarathy20@gmail.com</a>
+      </div>
+    </div>
+    <div class="about-text">
+      <p>
+        I'm a Computer Science graduate from Kingston Engineering College, Vellore, with a deep passion for transforming raw data into actionable intelligence. My work spans the full data stack — from ETL pipelines and SQL databases to machine learning models and deployed web applications.
+      </p>
+      <p>
+        Worked as a Trainee Client Associate at Sutherland and Scio Decision Services while advancing my skills through a professional Data Analytics program. I love the challenge of taking a messy, real-world dataset and turning it into a clean dashboard, a predictive model, or a deployed app that someone can actually use.
+      </p>
+      <div class="about-highlights">
+        <div class="highlight-item">
+          <strong>B.E. Computer Science</strong>
+          <span>Kingston Engineering College · 7.5 CGPA</span>
+        </div>
+        <div class="highlight-item">
+          <strong>Roles</strong>
+          <span style="display: block;">Customer Support Associate · Sutherland</span>
+          <span style="display: block;">Trainee Client Associate · Scio Decision Services</span>
+        </div>
+        <div class="highlight-item
+          <strong>Location</strong>
+          <span>Vellore, Tamil Nadu, India</span>
+        </div>
+        <div class="highlight-item">
+          <strong>Focus Areas</strong>
+          <span>Data Analytics · ML · Deep Learning · BI</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">What I Work With</div>
+  <h2>Technical Skills</h2>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-card-icon">⚙</div>
+      <h3>Languages &amp; Libraries</h3>
+      <div class="skill-tags">
+        <span class="tag">Python</span>
+        <span class="tag">SQL</span>
+        <span class="tag">JavaScript</span>
+        <span class="tag">Pandas</span>
+        <span class="tag">NumPy</span>
+        <span class="tag">Scikit-learn</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-icon">🧠</div>
+      <h3>Machine Learning &amp; AI</h3>
+      <div class="skill-tags">
+        <span class="tag">TensorFlow</span>
+        <span class="tag">Keras</span>
+        <span class="tag">CNN</span>
+        <span class="tag">Transfer Learning</span>
+        <span class="tag">NLP / LSTM</span>
+        <span class="tag">K-Means</span>
+        <span class="tag">Regression</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-icon">📊</div>
+      <h3>Data &amp; BI Tools</h3>
+      <div class="skill-tags">
+        <span class="tag">Power BI</span>
+        <span class="tag">Streamlit</span>
+        <span class="tag">Excel</span>
+        <span class="tag">DAX</span>
+        <span class="tag">MySQL</span>
+        <span class="tag">PostgreSQL</span>
+        <span class="tag">SQLAlchemy</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-icon">🛠</div>
+      <h3>Dev &amp; Workflow</h3>
+      <div class="skill-tags">
+        <span class="tag">Git &amp; GitHub</span>
+        <span class="tag">OpenCV</span>
+        <span class="tag">ETL Pipelines</span>
+        <span class="tag">Feature Engineering</span>
+        <span class="tag">EDA</span>
+        <span class="tag">Web Development</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">My Work</div>
+  <h2>Projects</h2>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="project-num">01</div>
+      <div class="project-domain">Computer Vision · ADAS</div>
+      <h3>ADAS Traffic Sign Detection &amp; Classification</h3>
+      <p>Two-stage pipeline that detects traffic signs from full road scene images using OpenCV contour detection, then classifies them across 43 categories using fine-tuned MobileNetV2 &amp; ResNet50. Includes a full Speed vs. Accuracy trade-off analysis for edge deployment.</p>
+      <div class="project-tech">
+        <span class="tech-badge">TensorFlow</span>
+        <span class="tech-badge">OpenCV</span>
+        <span class="tech-badge">CNN</span>
+        <span class="tech-badge">Transfer Learning</span>
+        <span class="tech-badge">Streamlit</span>
+      </div>
+      <a href="https://github.com/vijay-sarathy20/ADAS-Traffic-Sign-Detector.git" class="project-link" target="_blank">View on GitHub</a>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">02</div>
+      <div class="project-domain">NLP · Deep Learning</div>
+      <h3>Comment Toxicity Detection</h3>
+      <p>Multi-label deep learning classifier (LSTM / BERT) that detects toxic, hate speech, and offensive comments in real time. Deployed as an interactive Streamlit app supporting both single-comment prediction and bulk CSV upload for content moderation teams.</p>
+      <div class="project-tech">
+        <span class="tech-badge">Python</span>
+        <span class="tech-badge">LSTM</span>
+        <span class="tech-badge">NLP</span>
+        <span class="tech-badge">Streamlit</span>
+      </div>
+      <a href="https://github.com/vijay-sarathy20/Comment_Toxicity_Detection.git" class="project-link" target="_blank">View on GitHub</a>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">03</div>
+      <div class="project-domain">Predictive Modeling · Social Media</div>
+      <h3>YouTube Content Monetization Modeler</h3>
+      <p>Engineered engagement-rate features on 122,000+ rows and benchmarked 5 regression models to predict YouTube ad revenue. Best model deployed on Streamlit so creators can forecast earnings from custom video inputs.</p>
+      <div class="project-tech">
+        <span class="tech-badge">Scikit-learn</span>
+        <span class="tech-badge">Pandas</span>
+        <span class="tech-badge">Regression</span>
+        <span class="tech-badge">Streamlit</span>
+      </div>
+      <a href="https://github.com/vijay-sarathy20/YouTube-Revenue-Predictor.git" class="project-link" target="_blank">View on GitHub</a>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">04</div>
+      <div class="project-domain">Unsupervised ML · Music Analytics</div>
+      <h3>Amazon Music Song Clustering</h3>
+      <p>Applied K-Means clustering on audio features (tempo, energy, danceability) of Amazon Music tracks. Used Elbow Method and Silhouette Score to identify optimal clusters. Visualised results via PCA/t-SNE to reveal distinct mood and genre segments.</p>
+      <div class="project-tech">
+        <span class="tech-badge">K-Means</span>
+        <span class="tech-badge">PCA</span>
+        <span class="tech-badge">Scikit-learn</span>
+        <span class="tech-badge">Matplotlib</span>
+      </div>
+      <a href="https://github.com/vijay-sarathy20/Amazon-Music_Clustering-Project.git" class="project-link" target="_blank">View on GitHub</a>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">05</div>
+      <div class="project-domain">Business Intelligence · Real Estate</div>
+      <h3>Luxury Housing Sales Analysis — Bengaluru</h3>
+      <p>End-to-end enterprise-grade pipeline: cleaned 100,000+ records in Python, loaded into PostgreSQL, built a live-connected Power BI dashboard with DAX KPIs covering booking conversion, builder performance, amenity impact, and quarterly market trends.</p>
+      <div class="project-tech">
+        <span class="tech-badge">Python</span>
+        <span class="tech-badge">PostgreSQL</span>
+        <span class="tech-badge">Power BI</span>
+        <span class="tech-badge">DAX</span>
+        <span class="tech-badge">ETL</span>
+      </div>
+      <a href="https://github.com/vijay-sarathy20/Luxury-Housing-Analytics-Python-SQL-PowerBI.git" class="project-link" target="_blank">View on GitHub</a>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">06</div>
+      <div class="project-domain">Data Engineering · Finance</div>
+      <h3>PhonePe Transaction Insights Dashboard</h3>
+      <p>Extracted PhonePe transaction data into a relational SQL database with 9 structured tables. Built an interactive Streamlit dashboard with state/district-level maps, top-performer rankings, and payment category analysis for business decision-making.</p>
+      <div class="project-tech">
+        <span class="tech-badge">Python</span>
+        <span class="tech-badge">SQL</span>
+        <span class="tech-badge">Streamlit</span>
+        <span class="tech-badge">Pandas</span>
+      </div>
+      <a href="https://github.com/vijay-sarathy20/phonepe_dashboard.git" class="project-link" target="_blank">View on GitHub</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-label">Academic Background</div>
+  <h2>Education</h2>
+  <div class="edu-timeline">
+    <div class="edu-item">
+      <div class="edu-year">2020 – 2024</div>
+      <div class="edu-content">
+        <div class="edu-degree">B.E. Computer Science &amp; Engineering</div>
+        <div class="edu-school">Kingston Engineering College, Vellore</div>
+        <div class="edu-detail">CGPA: 7.5</div>
+      </div>
+    </div>
+    <div class="edu-item">
+      <div class="edu-year">2019 – 2020</div>
+      <div class="edu-content">
+        <div class="edu-degree">Higher Secondary Education (Class XII)</div>
+        <div class="edu-school">Lakshmi Garden Matriculation School, Vellore</div>
+        <div class="edu-detail">63.33%</div>
+      </div>
+    </div>
+    <div class="edu-item">
+      <div class="edu-year">2017 – 2018</div>
+      <div class="edu-content">
+        <div class="edu-degree">Secondary Education (Class X)</div>
+        <div class="edu-school">Vidhya Parthi Hr. Sec School, Dindigul</div>
+        <div class="edu-detail">80%</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2>Let's Connect</h2>
+  <p>Open to Data Analyst, Data Science, and ML Engineering roles. Drop me a line anytime.</p>
+  <div class="contact-links">
+    <a href="mailto:vjsarathy20@gmail.com" class="contact-btn" style="text-transform: lowercase;">✉ vjsarathy20@gmail.com</a>
+    <a href="https://www.linkedin.com/in/vijaysarathy20" class="contact-btn" target="_blank">in LinkedIn</a>
+    <a href="https://github.com/vijay-sarathy20" class="contact-btn" target="_blank">⌥ GitHub</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  © 2026 Vijay Sarathy K S · Vellore, Tamil Nadu
+</footer>
+
+</body>
+</html>
